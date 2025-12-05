@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ExploreWorld - Contact Us</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">ExploreWorld</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="contact-form">
+    <h2>Contact Us</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required />
+
+      <!-- Select for preferred destination -->
+      <label for="destination">Preferred Destination</label>
+      <select id="destination" required>
+        <option value="">-- Select Destination --</option>
+        <option value="paris">Paris</option>
+        <option value="bali">Bali</option>
+        <option value="newyork">New York</option>
+        <option value="tokyo">Tokyo</option>
+      </select>
+
+      <!-- Radio buttons for preferred month -->
+     <fieldset>
+  <legend>Preferred Month to Travel</legend>
+
+  <input type="radio" name="month" id="jan" value="january" required>
+  <label for="jan">January</label>
+
+  <input type="radio" name="month" id="mar" value="march">
+  <label for="mar">March</label>
+
+  <input type="radio" name="month" id="jun" value="june">
+  <label for="jun">June</label>
+
+  <input type="radio" name="month" id="dec" value="december">
+  <label for="dec">December</label>
+</fieldset>
+
+
+      <!-- Checkbox for newsletter -->
+      <label class="checkbox">
+        <input type="checkbox" id="newsletter" />
+        Subscribe to our monthly travel newsletter
+      </label>
+
+      <label for="comments">Your Message</label>
+      <textarea id="comments" rows="4"></textarea>
+
+      <button type="submit" class="btn-primary">Submit</button>
+    </form>
+  </section>
+  <section class="book-now">
+  <h2>Book Your Trip Now</h2>
+  <form>
+    <label for="checkin">Check-in Date</label>
+    <input type="date" id="checkin" required />
+
+    <label for="checkout">Check-out Date</label>
+    <input type="date" id="checkout" required />
+
+    <label for="guests">Number of Travelers</label>
+    <input type="number" id="guests" min="1" max="10" required />
+
+    <button type="submit" class="btn-primary">Book Now</button>
+  </form>
+</section>
+
+
+  <section class="faq">
+    <h3>Frequently Asked Questions</h3>
+
+    <details>
+      <summary>Is my booking refundable?</summary>
+      <p>Yes, 100% refund if canceled 7 days before travel.</p>
+    </details>
+
+    <details>
+      <summary>Do you offer group discounts?</summary>
+      <p>Yes, we offer up to 15% off for groups of 5 or more travelers.</p>
+    </details>
+
+    <details>
+      <summary>Can I change my travel dates later?</summary>
+      <p>Yes, you can reschedule your trip up to 3 days before departure.</p>
+    </details>
+    
+  </section>
+
+  <footer>
+    <p>ExploreWorld &copy; 2025 | sindhu@ExploreWorld</p>
+  </footer>
+
+</body>
+</html>

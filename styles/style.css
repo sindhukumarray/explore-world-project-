@@ -1,0 +1,582 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: linear-gradient(to bottom, #e3f2fd, #c9e4ff); /* updated aesthetic gradient */
+  background-attachment: fixed;
+  color: #333;
+}
+
+/* Optional animated cloud texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: url('https://www.transparenttextures.com/patterns/clouds.png') repeat;
+  opacity: 0.25;
+  animation: moveClouds 80s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveClouds {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ================== Navbar ================== */
+/* ================== Navbar (Updated Colors) ================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  padding: 20px 60px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navbar .logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+.navbar nav {
+  margin-left: auto;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #eb0c40;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  background-color: rgba(255,255,255,0.2);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 20px;
+  }
+  .navbar .logo {
+    position: static;
+    transform: none;
+    margin-bottom: 10px;
+  }
+  .navbar nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+
+/* ================== Hero Section ================== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  min-height: 70vh;
+
+  /* ✅ Updated background image (ONLY this changed) */
+  background-image: url(/images/hero.png);
+  
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  color: #d7ee07;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.35);
+  z-index: 0;
+}
+
+.hero h1,
+.hero p,
+.hero .btn-primary {
+  position: relative;
+  z-index: 1;
+}
+
+.hero .btn-primary {
+  padding: 12px 25px;
+  background-color: #e00a7fea;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.hero .btn-primary:hover {
+  background-color: #f709a7;
+  transform: translateY(-2px);
+}
+
+
+/* ================== Grid Cards ================== */
+/* changed from hot-pink to soft neutral so cards stand out */
+.grid-preview {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f7fbff;
+}
+
+.grid-preview h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+  color: #004aad;
+}
+
+.card p {
+  padding: 0 15px 20px;
+  color: #555;
+}
+
+
+/* ================== Contact Form ================== */
+
+.contact-form {
+  max-width: 650px;
+  margin: 60px auto;
+  padding: 45px 40px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+  color: #fff;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-form label {
+  font-weight: 600;
+  color: #fff;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  color: #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border: 2px solid #fff;
+  box-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+.contact-form fieldset {
+  border: 1px solid rgba(255,255,255,0.6);
+  padding: 15px 20px;
+  border-radius: 8px;
+}
+
+.contact-form legend {
+  font-weight: 600;
+  color: #fff;
+  padding: 0 10px;
+}
+
+.contact-form .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #15ec0a;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  color: #7bf402;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,75,43,0.4);
+}
+
+
+/* ================== Book Now ================== */
+.book-now {
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  padding: 60px 20px;
+  text-align: center;
+  border-radius: 18px;
+  max-width: 650px;
+  margin: 60px auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  color: #fff;
+}
+
+.book-now h2 {
+  color: #fff;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+.book-now form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.book-now label {
+  font-weight: 600;
+  text-align: left;
+  color: #f9f9f9;
+}
+
+.book-now input,
+.book-now select {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: #333;
+}
+
+.book-now input:focus,
+.book-now select:focus {
+  outline: none;
+  border: 2px solid #004aad;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.book-now .btn-primary {
+  background-color: #004aad;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.book-now .btn-primary:hover {
+  background-color: #002f73;
+  transform: translateY(-2px);
+}
+
+
+/* ================== FAQ Section ================== */
+.faq {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.faq h3 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 30px;
+}
+
+.faq details {
+  background: rgba(255,255,255,0.9);
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.faq details:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.faq summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+}
+
+.faq p {
+  margin-top: 10px;
+  color: #555;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+
+/* ================== 🎯 Responsive Pricing Table ================== */
+/* replaced hot-pink background with soft, neutral tone */
+.pricing-table {
+  background-color: #f7fbff;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.pricing-table h2 {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 40px;
+}
+
+.pricing-table table {
+  width: 100%;
+  border-collapse: collapse;
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.pricing-table th {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+}
+
+.pricing-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+@media (max-width: 768px) {
+  .pricing-table table,
+  .pricing-table thead,
+  .pricing-table tbody,
+  .pricing-table th,
+  .pricing-table td,
+  .pricing-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .pricing-table thead {
+    display: none;
+  }
+
+  .pricing-table tr {
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+
+  .pricing-table td {
+    text-align: left;
+    padding: 12px 15px;
+    border: none;
+    border-bottom: 1px solid #eee;
+    position: relative;
+  }
+
+  .pricing-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #007bff;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .pricing-table td:last-child {
+    border-bottom: none;
+  }
+}
+
+
+/* ================== Testimonials ================== */
+/* replaced hot-pink background with soft neutral so testimonial cards stand out */
+.testimonial {
+  background: white;
+  border-left: 6px solid #007bff;
+  color: #333;
+  padding: 25px 20px;
+  border-radius: 12px;
+  max-width: 300px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.testimonial:hover {
+  transform: translateY(-6px);
+}
+
+.testimonial::before {
+  content: "“";
+  font-size: 3.5rem;
+  position: absolute;
+  top: -5px;
+  left: 15px;
+  color: rgba(0,123,255,0.1);
+}
+
+.testimonial p strong {
+  color: #007bff;
+}
+
+.testimonial-row {
+  display: flex;
+  justify-content: center;   /* ⬅ centers the cards horizontally */
+  align-items: center;       /* centers vertically */
+  flex-wrap: wrap;           /* allows wrapping on small screens */
+  gap: 30px;                 /* spacing between cards */
+  width: 100%;
+}
+.testimonials h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+
+/* ================== Footer ================== */
+footer {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 1rem;
+  color:white;
+  box-shadow: 0 -3px 20px rgba(0,0,0,0.1);
+}
+
+footer p {
+  margin: 0;
+  font-weight: 500;
+}
+
+footer a {
+  color: #007bff;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+footer a:hover {
+  color: #0056b3;
+}
+
+
+/* ================== ⭐ Newly Added View Details Button ================== */
+.card .btn {
+  display: inline-block;
+  margin: 15px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card .btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #0057d8, #00a4e4);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+}
