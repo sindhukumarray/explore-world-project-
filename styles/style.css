@@ -102,8 +102,7 @@ body::before {
   min-height: 70vh;
 
   /* ✅ Updated background image (ONLY this changed) */
-  background-image: url(/images/hero.png);
-  
+background-image: url("../images/hero.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
